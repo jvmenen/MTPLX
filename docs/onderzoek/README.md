@@ -103,6 +103,7 @@ This directory belongs to the fork [jvmenen/MTPLX](https://github.com/jvmenen/MT
 | 2026-11-08 | [splash](2026-11-08-splash.md) | Splash (incoai) read in code and docs: DFlash2 and continuous batching in one design (4 lanes of 8 rows, per-lane acceptance, paged KV, GDN tape replay, per-step admission), against MTPLX; maker's numbers, ideas to take over or measure, phase 2 proposal |
 | 2026-11-08 | [rapid-mlx](2026-11-08-rapid-mlx.md) | Rapid-MLX read in code and docs: radix index and GDN snapshot policy of the prompt cache, K8V4 as a storage codec, plain batching against speculative batching, the benchmark table from the podcast, tool-call grammar; side-by-side with MTPLX and Splash, phase 2 folded into the Splash proposal |
 | 2026-12-08 | [turboquant](2026-12-08-turboquant.md) | TurboQuant (Google) for the KV cache, desk research and code read only: what the method is, what others measured (K sensitive, QJL hurts, slower decode on Apple silicon), the existing opt-in route in MTPLX, INT8 KV in Splash, and a deferred proposal for a storage codec for parked conversations |
+| 2026-12-08 | [splash-vs-mtplx-production](2026-12-08-splash-vs-mtplx-production.md) | Splash against MTPLX on Qwen3.8-27B: production logs of both periods (prefill, decode, first token, request duration on like requests, memory) next to the controlled runs of 11-12 November; limits of the comparison and a proposed edit test |
 
 ## Branches
 
