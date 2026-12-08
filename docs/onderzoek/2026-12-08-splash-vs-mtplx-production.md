@@ -11,7 +11,7 @@ Marking: all numbers are **measured** by the servers' own logs or by the earlier
 
 ## Outcome
 
-Splash is faster on every speed measure and uses less memory. Prefill and decode differ by a factor 1.1 to 1.4. The larger difference is short requests that arrive during other work: they do not wait on Splash. Edits were not measured in either data set (section 5).
+Splash is faster on every speed measure and uses less memory. Prefill and decode differ by a factor 1.1 to 1.4. The larger difference is short requests that arrive during other work: they do not wait on Splash. Edits were not measured in either data set, and will not be (section 5).
 
 ## 1. Controlled, same prompts (11-12 November)
 
@@ -98,7 +98,7 @@ So the raw request duration (Splash 14.0 s solo, MTPLX 6.4 s) is not a fair comp
 
 Neither data set isolates edit work (rewriting a file with small changes). MTPLX has context-copy for that; on the September workloads it gave +24 to +28% on an agent edit. Splash had nothing comparable in 1.6.1, but 1.7.0 added a prompt-lookup chain beside the draft tree (`docs/models.md` in the Splash repo), so the earlier assumption that MTPLX wins on edits is open.
 
-Proposed test, not run: the edit prompts of the earlier in-process bench (`agent_edit`, `codeedit` in `~/Dev/MTPLX/lab/multirow-prod/bench.py`) over HTTP on both engines with the harness of [modeltest-splash](2026-11-12-modeltest-splash.md) (`meet.py`, `runall.py`: A B A B, fresh server per run, gate before each), at short context and with a 20K and 50K prefix, platform paused. Measure tok/s, time for the whole edit, and whether the edit applies.
+Decision (Jeroen, 8 December): no edit test. The question behind it was whether edit acceleration should be added to Splash; since it is already there, that is not needed. Should a measurement be wanted later: the edit prompts of the earlier in-process bench (`agent_edit`, `codeedit` in `~/Dev/MTPLX/lab/multirow-prod/bench.py`) over HTTP on both engines with the harness of [modeltest-splash](2026-11-12-modeltest-splash.md).
 
 ## Reproduce
 
